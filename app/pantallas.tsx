@@ -9,7 +9,7 @@ import { Acciones, Cabecera, Campo, Fila, Segmentos, Tarjeta } from './ui';
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const fmt = (n: number, u = '') =>
   new Intl.NumberFormat('es-ES', { maximumFractionDigits: 3 }).format(n) + (u ? ` ${u}` : '');
-const VERSION = '1.01';
+const VERSION = '1.02';
 const DURACION_SPLASH = 15000;
 
 export function Logo({ ancho = 160 }: { ancho?: number }) {
@@ -126,7 +126,7 @@ export function Faltantes({ volver }: { volver: () => void }) {
             <Fila nombre="Real descargado" valor={fmt(res.realDescargado, 'L')} />
             <Fila nombre="Diferencia de medición" valor={fmt(res.diferenciaMedicion, 'L')} />
             <Fila nombre="Error permisible" valor={fmt(res.errorPermisible)} />
-            <Fila nombre="Error en la cantidad facturada" valor={fmt(res.errorCantidadFacturada, 'L')} />
+            <Fila nombre="Diferencia en la cantidad facturada" valor={fmt(res.errorCantidadFacturada, 'L')} />
             <Fila nombre="Cantidad a reclamar" valor={fmt(res.cantidadReclamar, 'L')} fuerte />
           </dl>
         </Tarjeta>

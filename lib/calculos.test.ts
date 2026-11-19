@@ -19,20 +19,15 @@ describe('lineal (cuaderno)', () => {
 });
 
 describe('faltantesSobrantes', () => {
-  it('Veeder-Root: error 0,03', () => {
-    const r = faltantesSobrantes('veeder', 1000, 11000, 10000);
-    expect(r.realDescargado).toBe(10000);
-    expect(r.diferenciaMedicion).toBe(0);
-    expect(r.errorCantidadFacturada).toBe(300);
-    expect(r.cantidadReclamar).toBe(-300);
-    expect(r.estado).toBe('faltante');
+  it('caso del cliente con faltante: 2500→2800, facturado 400, Veeder-Root', () => {
+    const r = faltantesSobrantes('veeder', 2500, 2800, 400);
+    expect(r.realDescargado).toBe(300);
+    expect(r.diferenciaMedicion).toBe(100);
+    expect(r.errorCantidadFacturada).toBe(12);
+    expect(r.cantidadReclamar).toBe(88);
+    expect(r.mensaje).toBe('Existe Faltante');
   });
-  it('Vara: error 0,01 y positivo = sobrante', () => {
-    const r = faltantesSobrantes('vara', 0, 10500, 10000);
-    expect(r.cantidadReclamar).toBe(400);
-    expect(r.mensaje).toBe('Existe Sobrante');
-  });
-  it('caso del cliente: 2500→2880, facturado 300, Veeder-Root', () => {
+  it('caso del cliente con sobrante: 2500→2880, facturado 300, Veeder-Root', () => {
     const r = faltantesSobrantes('veeder', 2500, 2880, 300);
     expect(r.realDescargado).toBe(380);
     expect(r.diferenciaMedicion).toBe(80);
@@ -40,9 +35,26 @@ describe('faltantesSobrantes', () => {
     expect(r.cantidadReclamar).toBe(71);
     expect(r.mensaje).toBe('Existe Sobrante');
   });
-  it('exactamente cero', () => {
-    const r = faltantesSobrantes('vara', 0, 10100, 10000);
+  it('Vara: error 0,01', () => {
+    const r = faltantesSobrantes('vara', 0, 10500, 10000);
+    expect(r.errorCantidadFacturada).toBe(100);
+    expect(r.cantidadReclamar).toBe(400);
+    expect(r.estado).toBe('sobrante');
+  });
+  it('llega justo lo facturado: no hay nada que reclamar', () => {
+    const r = faltantesSobrantes('veeder', 1000, 11000, 10000);
+    expect(r.diferenciaMedicion).toBe(0);
+    expect(r.cantidadReclamar).toBe(0);
     expect(r.estado).toBe('ninguno');
+  });
+  it('diferencia dentro del margen permitido: no hay nada que reclamar', () => {
+    const r = faltantesSobrantes('veeder', 0, 295, 300);
+    expect(r.diferenciaMedicion).toBe(5);
+    expect(r.cantidadReclamar).toBe(0);
+    expect(r.mensaje).toBe('No existe Faltante o Sobrante');
+  });
+  it('diferencia igual al margen: no hay nada que reclamar', () => {
+    expect(faltantesSobrantes('vara', 0, 10100, 10000).estado).toBe('ninguno');
   });
 });
 
