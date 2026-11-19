@@ -30,9 +30,12 @@ export const leerNumero = (s: string): number => {
 };
 
 /**
- * Fórmulas tal como las dictó el dueño (ver historial de la conversación).
- * Signo corregido por el cliente (audio 2026-11-02): positivo = Sobrante
- * (se descargó más de lo facturado), negativo = Faltante.
+ * Fórmulas tal como las dictó el dueño (ver historial de la conversación), con sus correcciones:
+ * - 2026-11-02: se descargó más de lo facturado = Sobrante; menos = Faltante.
+ * - 2026-11-19: la diferencia de medición se muestra siempre positiva para que la cantidad a
+ *   reclamar también lo sea (antes, con faltante, se sumaban dos negativos: −100 − 12 = −112).
+ *   El signo real solo decide el mensaje. Si la diferencia no supera el margen permitido,
+ *   no hay nada que reclamar.
  */
 export function faltantesSobrantes(
   instrumento: Instrumento,
@@ -41,13 +44,14 @@ export function faltantesSobrantes(
   cantidadFacturada: number,
 ): ResultadoFaltantes {
   const realDescargado = medidaFinal - medidaInicial;
-  const diferenciaMedicion = realDescargado - cantidadFacturada;
+  const diferenciaConSigno = redondear(realDescargado - cantidadFacturada, 6);
+  const diferenciaMedicion = Math.abs(diferenciaConSigno);
   const errorPermisible = ERROR_PERMISIBLE[instrumento];
   const errorCantidadFacturada = errorPermisible * cantidadFacturada;
-  const cantidadReclamar = diferenciaMedicion - errorCantidadFacturada;
+  const cantidadReclamar = Math.max(0, diferenciaMedicion - errorCantidadFacturada);
 
-  const r = redondear(cantidadReclamar);
-  const estado: EstadoReclamo = r === 0 ? 'ninguno' : r > 0 ? 'sobrante' : 'faltante';
+  const estado: EstadoReclamo =
+    redondear(cantidadReclamar) === 0 ? 'ninguno' : diferenciaConSigno > 0 ? 'sobrante' : 'faltante';
   const mensaje =
     estado === 'ninguno'
       ? 'No existe Faltante o Sobrante'
