@@ -9,7 +9,7 @@ import { Acciones, Cabecera, Campo, Fila, Segmentos, Tarjeta } from './ui';
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const fmt = (n: number, u = '') =>
   new Intl.NumberFormat('es-ES', { maximumFractionDigits: 3 }).format(n) + (u ? ` ${u}` : '');
-const VERSION = '1.02';
+const VERSION = '1.03';
 const DURACION_SPLASH = 15000;
 
 export function Logo({ ancho = 160 }: { ancho?: number }) {
@@ -40,7 +40,7 @@ export function Splash({ onFin }: { onFin: () => void }) {
         <div className="anim-subir text-sm leading-relaxed text-white/90" style={{ animationDelay: '1s' }}>
           <p className="font-semibold">Creadores</p>
           <p>Henry de Jesús Hechavarria Ramirez</p>
-          <p>Aleixeis Soñora</p>
+          <p>Alexeis Soñora Mengana</p>
           <p className="mt-2">Versión {VERSION}</p>
         </div>
       </div>
